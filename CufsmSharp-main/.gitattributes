@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+*.png binary
+*.zip binary
+*.exe binary
+
+# Matplotlib-generated SVG path data contains harmless trailing spaces.
+artifacts/**/*.svg whitespace=-trailing-space

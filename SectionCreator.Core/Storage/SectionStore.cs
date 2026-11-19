@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json;
+using SectionCreator.Core.Fsa;
 using SectionCreator.Core.Geometry;
 using SectionCreator.Core.Materials;
 using SectionCreator.Core.Properties;
@@ -22,6 +23,8 @@ namespace SectionCreator.Core.Storage
         public double Thickness { get; set; }
         public bool DoubleSection { get; set; }
         public double Gap { get; set; }
+        public FsaAnalysisSummary FsaSummary { get; set; }
+        public FsaAnalysisResult FsaResult { get; set; }
         public DateTime CreatedUtc { get; set; } = DateTime.UtcNow;
         public Material Material { get; set; }
         public Section Section { get; set; }

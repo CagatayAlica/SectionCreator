@@ -23,9 +23,9 @@ namespace SectionCreator
 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
@@ -43,6 +43,7 @@ namespace SectionCreator
             this.comboBox1 = new System.Windows.Forms.ComboBox();
             this.label6 = new System.Windows.Forms.Label();
             this.button6 = new System.Windows.Forms.Button();
+            this._dxfLabel = new System.Windows.Forms.Label();
             this.comboBox2 = new System.Windows.Forms.ComboBox();
             this.label7 = new System.Windows.Forms.Label();
             this.button8 = new System.Windows.Forms.Button();
@@ -54,20 +55,27 @@ namespace SectionCreator
             this.chart1 = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.label9 = new System.Windows.Forms.Label();
             this.comboBox4 = new System.Windows.Forms.ComboBox();
-            this.label10 = new System.Windows.Forms.Label();
             this.GrossProps = new System.Windows.Forms.TextBox();
             this.label12 = new System.Windows.Forms.Label();
             this.SectionName = new System.Windows.Forms.TextBox();
             this.DoubleSection = new System.Windows.Forms.CheckBox();
             this.GapLabel = new System.Windows.Forms.Label();
             this.Gap = new System.Windows.Forms.TextBox();
+            this.fsaButton = new System.Windows.Forms.Button();
+            this.buttonMat = new System.Windows.Forms.Button();
+            this.buttonClose = new System.Windows.Forms.Button();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).BeginInit();
+            this.groupBox1.SuspendLayout();
+            this.groupBox2.SuspendLayout();
             this.SuspendLayout();
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(35, 215);
+            this.label1.Location = new System.Drawing.Point(33, 189);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(64, 13);
             this.label1.TabIndex = 0;
@@ -77,7 +85,7 @@ namespace SectionCreator
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(29, 244);
+            this.label2.Location = new System.Drawing.Point(27, 218);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(70, 13);
             this.label2.TabIndex = 1;
@@ -87,7 +95,7 @@ namespace SectionCreator
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(42, 272);
+            this.label3.Location = new System.Drawing.Point(40, 246);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(57, 13);
             this.label3.TabIndex = 2;
@@ -97,7 +105,7 @@ namespace SectionCreator
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(42, 298);
+            this.label4.Location = new System.Drawing.Point(40, 272);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(56, 13);
             this.label4.TabIndex = 3;
@@ -107,7 +115,7 @@ namespace SectionCreator
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(32, 324);
+            this.label5.Location = new System.Drawing.Point(30, 298);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(67, 13);
             this.label5.TabIndex = 4;
@@ -116,42 +124,42 @@ namespace SectionCreator
             // 
             // WebHeight
             // 
-            this.WebHeight.Location = new System.Drawing.Point(121, 212);
+            this.WebHeight.Location = new System.Drawing.Point(119, 186);
             this.WebHeight.Name = "WebHeight";
             this.WebHeight.Size = new System.Drawing.Size(100, 20);
             this.WebHeight.TabIndex = 5;
             // 
             // FlangeWidth
             // 
-            this.FlangeWidth.Location = new System.Drawing.Point(121, 241);
+            this.FlangeWidth.Location = new System.Drawing.Point(119, 215);
             this.FlangeWidth.Name = "FlangeWidth";
             this.FlangeWidth.Size = new System.Drawing.Size(100, 20);
             this.FlangeWidth.TabIndex = 6;
             // 
             // LipLength
             // 
-            this.LipLength.Location = new System.Drawing.Point(121, 269);
+            this.LipLength.Location = new System.Drawing.Point(119, 243);
             this.LipLength.Name = "LipLength";
             this.LipLength.Size = new System.Drawing.Size(100, 20);
             this.LipLength.TabIndex = 7;
             // 
             // Thickness
             // 
-            this.Thickness.Location = new System.Drawing.Point(121, 295);
+            this.Thickness.Location = new System.Drawing.Point(119, 269);
             this.Thickness.Name = "Thickness";
             this.Thickness.Size = new System.Drawing.Size(100, 20);
             this.Thickness.TabIndex = 8;
             // 
             // InnerRadius
             // 
-            this.InnerRadius.Location = new System.Drawing.Point(121, 321);
+            this.InnerRadius.Location = new System.Drawing.Point(119, 295);
             this.InnerRadius.Name = "InnerRadius";
             this.InnerRadius.Size = new System.Drawing.Size(100, 20);
             this.InnerRadius.TabIndex = 9;
             // 
             // button1
             // 
-            this.button1.Location = new System.Drawing.Point(121, 395);
+            this.button1.Location = new System.Drawing.Point(119, 369);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(100, 23);
             this.button1.TabIndex = 10;
@@ -160,7 +168,7 @@ namespace SectionCreator
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(121, 424);
+            this.button2.Location = new System.Drawing.Point(119, 398);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(100, 23);
             this.button2.TabIndex = 11;
@@ -169,7 +177,7 @@ namespace SectionCreator
             // 
             // button3
             // 
-            this.button3.Location = new System.Drawing.Point(121, 453);
+            this.button3.Location = new System.Drawing.Point(119, 427);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(100, 23);
             this.button3.TabIndex = 12;
@@ -179,7 +187,7 @@ namespace SectionCreator
             // SectionList
             // 
             this.SectionList.FormattingEnabled = true;
-            this.SectionList.Location = new System.Drawing.Point(259, 162);
+            this.SectionList.Location = new System.Drawing.Point(257, 136);
             this.SectionList.Name = "SectionList";
             this.SectionList.Size = new System.Drawing.Size(230, 316);
             this.SectionList.TabIndex = 13;
@@ -187,7 +195,7 @@ namespace SectionCreator
             // comboBox1
             // 
             this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(259, 134);
+            this.comboBox1.Location = new System.Drawing.Point(257, 108);
             this.comboBox1.Name = "comboBox1";
             this.comboBox1.Size = new System.Drawing.Size(230, 21);
             this.comboBox1.TabIndex = 14;
@@ -195,7 +203,7 @@ namespace SectionCreator
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(256, 115);
+            this.label6.Location = new System.Drawing.Point(254, 89);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(44, 13);
             this.label6.TabIndex = 15;
@@ -203,25 +211,35 @@ namespace SectionCreator
             // 
             // button6
             // 
-            this.button6.Location = new System.Drawing.Point(121, 482);
+            this.button6.Location = new System.Drawing.Point(119, 456);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(100, 23);
             this.button6.TabIndex = 18;
             this.button6.Text = "Import Drawing";
             this.button6.UseVisualStyleBackColor = true;
             // 
+            // _dxfLabel
+            // 
+            this._dxfLabel.AutoEllipsis = true;
+            this._dxfLabel.Location = new System.Drawing.Point(119, 482);
+            this._dxfLabel.Name = "_dxfLabel";
+            this._dxfLabel.Size = new System.Drawing.Size(300, 18);
+            this._dxfLabel.TabIndex = 19;
+            this._dxfLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this._dxfLabel.Visible = false;
+            // 
             // comboBox2
             // 
             this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(121, 65);
+            this.comboBox2.Location = new System.Drawing.Point(119, 39);
             this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(206, 21);
+            this.comboBox2.Size = new System.Drawing.Size(121, 21);
             this.comboBox2.TabIndex = 19;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(55, 68);
+            this.label7.Location = new System.Drawing.Point(53, 42);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(44, 13);
             this.label7.TabIndex = 20;
@@ -231,7 +249,7 @@ namespace SectionCreator
             // 
             // button8
             // 
-            this.button8.Location = new System.Drawing.Point(306, 109);
+            this.button8.Location = new System.Drawing.Point(304, 83);
             this.button8.Name = "button8";
             this.button8.Size = new System.Drawing.Size(75, 23);
             this.button8.TabIndex = 24;
@@ -241,7 +259,7 @@ namespace SectionCreator
             // radioButton1
             // 
             this.radioButton1.AutoSize = true;
-            this.radioButton1.Location = new System.Drawing.Point(121, 92);
+            this.radioButton1.Location = new System.Drawing.Point(119, 66);
             this.radioButton1.Name = "radioButton1";
             this.radioButton1.Size = new System.Drawing.Size(69, 17);
             this.radioButton1.TabIndex = 25;
@@ -252,7 +270,7 @@ namespace SectionCreator
             // radioButton2
             // 
             this.radioButton2.AutoSize = true;
-            this.radioButton2.Location = new System.Drawing.Point(121, 115);
+            this.radioButton2.Location = new System.Drawing.Point(119, 89);
             this.radioButton2.Name = "radioButton2";
             this.radioButton2.Size = new System.Drawing.Size(70, 17);
             this.radioButton2.TabIndex = 26;
@@ -263,7 +281,7 @@ namespace SectionCreator
             // radioButton3
             // 
             this.radioButton3.AutoSize = true;
-            this.radioButton3.Location = new System.Drawing.Point(121, 138);
+            this.radioButton3.Location = new System.Drawing.Point(119, 112);
             this.radioButton3.Name = "radioButton3";
             this.radioButton3.Size = new System.Drawing.Size(92, 17);
             this.radioButton3.TabIndex = 27;
@@ -274,7 +292,7 @@ namespace SectionCreator
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(10, 165);
+            this.label8.Location = new System.Drawing.Point(8, 139);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(89, 13);
             this.label8.TabIndex = 28;
@@ -284,23 +302,23 @@ namespace SectionCreator
             // comboBox3
             // 
             this.comboBox3.FormattingEnabled = true;
-            this.comboBox3.Location = new System.Drawing.Point(121, 162);
+            this.comboBox3.Location = new System.Drawing.Point(119, 136);
             this.comboBox3.Name = "comboBox3";
             this.comboBox3.Size = new System.Drawing.Size(100, 21);
             this.comboBox3.TabIndex = 29;
             // 
             // chart1
             // 
-            chartArea2.Name = "ChartArea1";
-            this.chart1.ChartAreas.Add(chartArea2);
-            legend2.Name = "Legend1";
-            this.chart1.Legends.Add(legend2);
-            this.chart1.Location = new System.Drawing.Point(495, 162);
+            chartArea1.Name = "ChartArea1";
+            this.chart1.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.chart1.Legends.Add(legend1);
+            this.chart1.Location = new System.Drawing.Point(493, 136);
             this.chart1.Name = "chart1";
-            series2.ChartArea = "ChartArea1";
-            series2.Legend = "Legend1";
-            series2.Name = "Series1";
-            this.chart1.Series.Add(series2);
+            series1.ChartArea = "ChartArea1";
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            this.chart1.Series.Add(series1);
             this.chart1.Size = new System.Drawing.Size(216, 316);
             this.chart1.TabIndex = 30;
             this.chart1.Text = "SectionPreview";
@@ -308,7 +326,7 @@ namespace SectionCreator
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(73, 42);
+            this.label9.Location = new System.Drawing.Point(71, 16);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(26, 13);
             this.label9.TabIndex = 31;
@@ -321,32 +339,23 @@ namespace SectionCreator
             this.comboBox4.Items.AddRange(new object[] {
             "Metric (mm, MPa)",
             "Imperial (in, ksi)"});
-            this.comboBox4.Location = new System.Drawing.Point(121, 39);
+            this.comboBox4.Location = new System.Drawing.Point(119, 13);
             this.comboBox4.Name = "comboBox4";
             this.comboBox4.Size = new System.Drawing.Size(121, 21);
             this.comboBox4.TabIndex = 32;
             // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(730, 146);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(84, 13);
-            this.label10.TabIndex = 33;
-            this.label10.Text = "Gross Properties";
-            // 
             // GrossProps
             // 
-            this.GrossProps.Location = new System.Drawing.Point(733, 162);
+            this.GrossProps.Location = new System.Drawing.Point(6, 19);
             this.GrossProps.Multiline = true;
             this.GrossProps.Name = "GrossProps";
-            this.GrossProps.Size = new System.Drawing.Size(234, 316);
+            this.GrossProps.Size = new System.Drawing.Size(237, 411);
             this.GrossProps.TabIndex = 34;
             // 
             // label12
             // 
             this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(24, 189);
+            this.label12.Location = new System.Drawing.Point(22, 163);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(74, 13);
             this.label12.TabIndex = 35;
@@ -355,47 +364,105 @@ namespace SectionCreator
             // 
             // SectionName
             // 
-            this.SectionName.Location = new System.Drawing.Point(121, 186);
+            this.SectionName.Location = new System.Drawing.Point(119, 160);
             this.SectionName.Name = "SectionName";
             this.SectionName.Size = new System.Drawing.Size(100, 20);
             this.SectionName.TabIndex = 36;
-            //
+            // 
             // DoubleSection
-            //
+            // 
             this.DoubleSection.AutoSize = true;
-            this.DoubleSection.Location = new System.Drawing.Point(121, 345);
+            this.DoubleSection.Location = new System.Drawing.Point(119, 319);
             this.DoubleSection.Name = "DoubleSection";
             this.DoubleSection.Size = new System.Drawing.Size(99, 17);
             this.DoubleSection.TabIndex = 37;
             this.DoubleSection.Text = "Double Section";
             this.DoubleSection.UseVisualStyleBackColor = true;
-            //
+            // 
             // GapLabel
-            //
+            // 
             this.GapLabel.AutoSize = true;
-            this.GapLabel.Location = new System.Drawing.Point(24, 370);
+            this.GapLabel.Location = new System.Drawing.Point(22, 344);
             this.GapLabel.Name = "GapLabel";
-            this.GapLabel.Size = new System.Drawing.Size(26, 13);
+            this.GapLabel.Size = new System.Drawing.Size(27, 13);
             this.GapLabel.TabIndex = 38;
             this.GapLabel.Text = "Gap";
-            //
+            // 
             // Gap
-            //
-            this.Gap.Location = new System.Drawing.Point(121, 367);
+            // 
+            this.Gap.Location = new System.Drawing.Point(119, 341);
             this.Gap.Name = "Gap";
             this.Gap.Size = new System.Drawing.Size(100, 20);
             this.Gap.TabIndex = 39;
             this.Gap.Text = "0";
             // 
+            // fsaButton
+            // 
+            this.fsaButton.Location = new System.Drawing.Point(973, 458);
+            this.fsaButton.Name = "fsaButton";
+            this.fsaButton.Size = new System.Drawing.Size(222, 30);
+            this.fsaButton.TabIndex = 40;
+            this.fsaButton.Text = "Run FSA";
+            this.fsaButton.UseVisualStyleBackColor = true;
+            this.fsaButton.Click += new System.EventHandler(this.fsaButton_Click);
+            // 
+            // buttonMat
+            // 
+            this.buttonMat.Location = new System.Drawing.Point(246, 39);
+            this.buttonMat.Name = "buttonMat";
+            this.buttonMat.Size = new System.Drawing.Size(133, 21);
+            this.buttonMat.TabIndex = 41;
+            this.buttonMat.Text = "Material Definitions";
+            this.buttonMat.UseVisualStyleBackColor = true;
+            // 
+            // buttonClose
+            // 
+            this.buttonClose.Location = new System.Drawing.Point(1087, 494);
+            this.buttonClose.Name = "buttonClose";
+            this.buttonClose.Size = new System.Drawing.Size(108, 30);
+            this.buttonClose.TabIndex = 42;
+            this.buttonClose.Text = "Close";
+            this.buttonClose.UseVisualStyleBackColor = true;
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.Controls.Add(this.textBox1);
+            this.groupBox1.Location = new System.Drawing.Point(971, 16);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(224, 436);
+            this.groupBox1.TabIndex = 61;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Finite Strip Analysis [FSA]";
+            // 
+            // textBox1
+            // 
+            this.textBox1.Location = new System.Drawing.Point(6, 19);
+            this.textBox1.Multiline = true;
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(212, 411);
+            this.textBox1.TabIndex = 63;
+            // 
+            // groupBox2
+            // 
+            this.groupBox2.Controls.Add(this.GrossProps);
+            this.groupBox2.Location = new System.Drawing.Point(715, 16);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(249, 436);
+            this.groupBox2.TabIndex = 62;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "Gross Properties";
+            // 
             // SectionPanel
             // 
+            this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.Gap);
+            this.Controls.Add(this.fsaButton);
+            this.Controls.Add(this.buttonClose);
+            this.Controls.Add(this.buttonMat);
             this.Controls.Add(this.GapLabel);
             this.Controls.Add(this.DoubleSection);
             this.Controls.Add(this.SectionName);
             this.Controls.Add(this.label12);
-            this.Controls.Add(this.GrossProps);
-            this.Controls.Add(this.label10);
             this.Controls.Add(this.comboBox4);
             this.Controls.Add(this.label9);
             this.Controls.Add(this.chart1);
@@ -405,6 +472,7 @@ namespace SectionCreator
             this.Controls.Add(this.radioButton2);
             this.Controls.Add(this.radioButton1);
             this.Controls.Add(this.button8);
+            this.Controls.Add(this._dxfLabel);
             this.Controls.Add(this.label7);
             this.Controls.Add(this.comboBox2);
             this.Controls.Add(this.button6);
@@ -424,9 +492,15 @@ namespace SectionCreator
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.Controls.Add(this.groupBox1);
             this.Name = "SectionPanel";
-            this.Size = new System.Drawing.Size(1023, 545);
+            this.Size = new System.Drawing.Size(1207, 545);
+            this.Load += new System.EventHandler(this.SectionPanel_Load);
             ((System.ComponentModel.ISupportInitialize)(this.chart1)).EndInit();
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -451,6 +525,7 @@ namespace SectionCreator
         private System.Windows.Forms.ComboBox comboBox1;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Button button6;
+        private System.Windows.Forms.Label _dxfLabel;
         private System.Windows.Forms.ComboBox comboBox2;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Button button8;
@@ -462,12 +537,17 @@ namespace SectionCreator
         private System.Windows.Forms.DataVisualization.Charting.Chart chart1;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.ComboBox comboBox4;
-        private System.Windows.Forms.Label label10;
         private System.Windows.Forms.TextBox GrossProps;
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.TextBox SectionName;
         private System.Windows.Forms.CheckBox DoubleSection;
         private System.Windows.Forms.Label GapLabel;
         private System.Windows.Forms.TextBox Gap;
+        private System.Windows.Forms.Button fsaButton;
+        private System.Windows.Forms.Button buttonMat;
+        private System.Windows.Forms.Button buttonClose;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.TextBox textBox1;
     }
 }

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -43,31 +43,56 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="MainForm.cs">
+    <Compile Include="Forms\FsaProgressForm.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="MainForm.Designer.cs">
+    <Compile Include="Forms\FsaProgressForm.Designer.cs">
+      <DependentUpon>FsaProgressForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FsaResultFormAllModes.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FsaResultFormAllModes.Designer.cs">
+      <DependentUpon>FsaResultFormAllModes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainForm.Designer.cs">
       <DependentUpon>MainForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SectionPanel.cs">
+    <Compile Include="Forms\SectionPanel.cs">
       <SubType>UserControl</SubType>
+      <Visible>true</Visible>
     </Compile>
-    <Compile Include="SectionPanel.Designer.cs">
+    <Compile Include="Forms\SectionPanel.Designer.cs">
       <DependentUpon>SectionPanel.cs</DependentUpon>
     </Compile>
-    <Compile Include="SectionPanel.new.cs" />
-    <Compile Include="SectionPreview.cs" />
+    <Compile Include="Forms\SectionPanel.new.cs" />
+    <Compile Include="Forms\SectionPreview.cs" />
     <Service Include="{94E38DFF-614B-4cbd-B67C-F211BB35CE8B}" />
   </ItemGroup>
+<ItemGroup>
+  <ProjectReference Include="..\SectionCreator.Core\SectionCreator.Core.csproj">
+    <Name>SectionCreator.Core</Name>
+  </ProjectReference>
+  <ProjectReference Include="..\..\MaterialDefinitions\MaterialDefinitions\MaterialDefinitions.csproj">
+    <Name>MaterialDefinitions</Name>
+  </ProjectReference>
+</ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\SectionCreator.Core\SectionCreator.Core.csproj">
-      <Name>SectionCreator.Core</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <EmbeddedResource Include="SectionPanel.resx">
+    <EmbeddedResource Include="Forms\FsaProgressForm.resx">
+      <DependentUpon>FsaProgressForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FsaResultFormAllModes.resx">
+      <DependentUpon>FsaResultFormAllModes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\MainForm.resx">
+      <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\SectionPanel.resx">
       <DependentUpon>SectionPanel.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>

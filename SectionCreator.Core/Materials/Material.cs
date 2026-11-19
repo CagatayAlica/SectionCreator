@@ -10,7 +10,7 @@ namespace SectionCreator.Core.Materials
     public class Material
     {
         public string Name { get; set; }
-        public double ElasticModulus { get; set; } = 203000;
+        public double ElasticModulus { get; set; } = 210000;
         public double PoissonRatio { get; set; } = 0.3;
         public double? ShearModulus { get; set; }
         public double YieldStress { get; set; }

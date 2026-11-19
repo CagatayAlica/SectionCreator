@@ -4,8 +4,12 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
+using MaterialDefinitions;
 using SectionCreator.Core.Dxf;
+using SectionCreator.Core.Fsa;
 using SectionCreator.Core.Geometry;
 using SectionCreator.Core.Materials;
 using SectionCreator.Core.Properties;
@@ -32,13 +36,12 @@ namespace SectionCreator
         private string _dxfPath;
         private SectionRecord _current;
         private SectionRecord _editing;
-        private ComboBox _unitBox;
         private double _shownFactor = 1.0;
 
         private const double MmPerInch = 25.4;
         private const double MpaPerKsi = 6.894757293168;
 
-        private bool Imperial => _unitBox != null && _unitBox.SelectedIndex == 1;
+        private bool Imperial => comboBox4.SelectedIndex == 1;
         private double LenFactor => Imperial ? MmPerInch : 1.0;
         private double StressFactor => Imperial ? MpaPerKsi : 1.0;
         private string LenUnit => Imperial ? "in" : "mm";
@@ -46,50 +49,10 @@ namespace SectionCreator
 
         private void InitUnitBox()
         {
-            _unitBox = Controls.Find("comboBox4", true).OfType<ComboBox>().FirstOrDefault()
-                ?? Controls.OfType<ComboBox>().FirstOrDefault(c => c != comboBox1 && c != comboBox2 && c != comboBox3);
-            Label unitLabel = null;
-            if (_unitBox == null)
-            {
-                unitLabel = new Label { Text = "Unit", Location = new Point(255, 165) };
-                _unitBox = new ComboBox { Location = new Point(305, 162), Size = new Size(110, 21) };
-                Controls.Add(unitLabel);
-                Controls.Add(_unitBox);
-            }
-            else
-            {
-                unitLabel = Controls.OfType<Label>().FirstOrDefault(l => l.Text.Trim() == "Unit");
-            }
-            AlignLabels(unitLabel);
-
-            _unitBox.DropDownStyle = ComboBoxStyle.DropDownList;
-            _unitBox.Items.Clear();
-            _unitBox.Items.Add("Metric (mm, MPa)");
-            _unitBox.Items.Add("Imperial (in, ksi)");
-            _unitBox.SelectedIndex = 0;
-            _unitBox.SelectedIndexChanged += (s, e) => UnitChanged();
+            comboBox4.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox4.SelectedIndex = 0;
+            comboBox4.SelectedIndexChanged += (s, e) => UnitChanged();
             UpdateUnitLabels();
-        }
-
-        private void AlignLabels(Label unitLabel)
-        {
-            var pairs = new (Label label, Control box)[]
-            {
-                (label1, WebHeight), (label2, FlangeWidth), (label3, LipLength),
-                (label4, Thickness), (label5, InnerRadius),
-                (label7, comboBox2), (label8, comboBox3), (unitLabel, _unitBox)
-            };
-
-            foreach (var (label, box) in pairs)
-            {
-                if (label == null || box == null) continue;
-                label.AutoSize = false;
-                label.TextAlign = ContentAlignment.MiddleRight;
-                label.Height = box.Height;
-                label.Top = box.Top;
-                label.Width = 96;
-                label.Left = box.Left - label.Width - 4;
-            }
         }
 
         private void UnitChanged()
@@ -131,6 +94,7 @@ namespace SectionCreator
             if (g == null)
             {
                 GrossProps.Text = string.Empty;
+                ShowFsaSummary(rec);
                 return;
             }
 
@@ -183,6 +147,46 @@ namespace SectionCreator
             }
 
             GrossProps.Text = string.Join(Environment.NewLine, lines);
+            ShowFsaSummary(rec);
+        }
+
+        private void ShowFsaSummary(SectionRecord rec)
+        {
+            TextBox fsaDetails = Controls.Find("textBox1", true).OfType<TextBox>().FirstOrDefault();
+            if (fsaDetails == null) return;
+
+            if (rec?.FsaSummary == null)
+            {
+                fsaDetails.Text = string.Empty;
+                return;
+            }
+
+            string Format(double value) => value.ToString("G6", CultureInfo.InvariantCulture);
+            string FormatLength(double value) => (value / LenFactor).ToString("G6", CultureInfo.InvariantCulture) + " " + LenUnit;
+            string FormatCase(string name, FsaModeSummary value)
+            {
+                if (value == null) return name + Environment.NewLine + "Minimum Load Factor: -" + Environment.NewLine + "Critical Length: -";
+
+                double loadFactor2 = value.MinimumLoadFactor2 == 0
+                    ? value.MinimumLoadFactor
+                    : value.MinimumLoadFactor2;
+                double criticalLength2 = value.CriticalLengthMm2 == 0
+                    ? value.CriticalLengthMm
+                    : value.CriticalLengthMm2;
+
+                return name + Environment.NewLine
+                    + "Minimum Load Factor: " + Format(value.MinimumLoadFactor) + "; " + Format(loadFactor2) + Environment.NewLine
+                    + "Critical Length: " + FormatLength(value.CriticalLengthMm) + "; " + FormatLength(criticalLength2);
+            }
+
+            fsaDetails.Text = string.Join(Environment.NewLine + Environment.NewLine, new[]
+            {
+                rec.Name,
+                FormatCase("Axial Compression 0°", rec.FsaSummary.AxialCompression0),
+                FormatCase("Bending 0°", rec.FsaSummary.Bending0),
+                FormatCase("Bending 90°", rec.FsaSummary.Bending90),
+                FormatCase("Bending 270°", rec.FsaSummary.Bending270)
+            });
         }
 
         /// <summary>Bir kesit listeye eklendiğinde tetiklenir (FSA gibi sonraki aşamalar için).</summary>
@@ -199,6 +203,7 @@ namespace SectionCreator
         public SectionPanel()
         {
             InitializeComponent();
+            if (System.ComponentModel.LicenseManager.UsageMode == System.ComponentModel.LicenseUsageMode.Designtime) return;
             InitChart();
             InitUnitBox();
             DoubleSection.CheckedChanged += (s, e) => UpdateMode();
@@ -207,8 +212,6 @@ namespace SectionCreator
             GapLabel.Size = new Size(96, Gap.Height);
             GapLabel.Location = new Point(Gap.Left - 100, Gap.Top);
             UpdateMode();
-            InitDxfLabel();
-
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -221,12 +224,23 @@ namespace SectionCreator
             button2.Click += (s, e) => EditSection();
             button3.Click += (s, e) => RemoveSection();
             button6.Click += (s, e) => ImportDrawing();
+            fsaButton.Click += (s, e) => RunFsa();
+            buttonMat.Click += (s, e) => OpenMaterialDefinitions();
+            buttonClose.Click += (s, e) => FindForm()?.Close();
 
             radioButton1.CheckedChanged += (s, e) => UpdateMode();
             radioButton2.CheckedChanged += (s, e) => UpdateMode();
             radioButton3.CheckedChanged += (s, e) => UpdateMode();
             radioButton1.Checked = true;
             UpdateMode();
+        }
+
+        private void OpenMaterialDefinitions()
+        {
+            using (var form = new materialDefinitions())
+            {
+                form.ShowDialog(FindForm());
+            }
         }
 
         protected override void OnLoad(EventArgs e)
@@ -322,6 +336,9 @@ namespace SectionCreator
             GrossProps.ReadOnly = true;
             GrossProps.ScrollBars = ScrollBars.Vertical;
             GrossProps.Font = new Font(FontFamily.GenericMonospace, 8.25f);
+            textBox1.ReadOnly = true;
+            textBox1.ScrollBars = ScrollBars.Vertical;
+            textBox1.Font = GrossProps.Font;
             chart1.Legends.Clear();
             chart1.Series.Clear();
             chart1.Titles.Clear();
@@ -626,22 +643,6 @@ namespace SectionCreator
                 UpdateDxfLabel();
             }
             return true;
-        }
-
-        private Label _dxfLabel;
-
-        private void InitDxfLabel()
-        {
-            _dxfLabel = new Label
-            {
-                AutoSize = false,
-                AutoEllipsis = true,
-                TextAlign = ContentAlignment.MiddleLeft,
-                Location = new Point(button6.Left, button6.Bottom + 3),
-                Size = new Size(300, 18),
-                Visible = false
-            };
-            Controls.Add(_dxfLabel);
         }
 
         private void UpdateDxfLabel()
@@ -987,6 +988,16 @@ namespace SectionCreator
 
         }
 
+        private void fsaButton_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void SectionPanel_Load(object sender, EventArgs e)
+        {
+
+        }
+
         private string Fmt(double mm) => Math.Round(mm / LenFactor, 4).ToString(CultureInfo.InvariantCulture);
 
         private void AddSection()
@@ -1012,5 +1023,59 @@ namespace SectionCreator
                 MessageBox.Show(this, ex.Message, "Hesap hatası", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+
+        private async void RunFsa()
+        {
+            Form owner = FindForm();
+            FsaProgressForm progress = null;
+            try
+            {
+                var record = _current ?? Calculate();
+                if (record.FsaResult != null)
+                {
+                    using (var cached = new Forms.FsaResultFormAllModes(record.FsaResult))
+                        cached.ShowDialog(FindForm());
+                    return;
+                }
+                progress = new FsaProgressForm();
+                if (owner != null) owner.Enabled = false;
+                progress.Show(owner);
+                progress.Refresh();
+
+                var progressForm = progress;
+                var status = new Progress<string>(message => progressForm.SetStatus(message));
+                var result = await Task.Run(() => new FsaAnalyzer().Analyze(
+                    record,
+                    status,
+                    progressForm.CancellationToken));
+                progress.Close();
+                progress = null;
+                if (owner != null) owner.Enabled = true;
+                record.FsaSummary = FsaAnalysisSummary.From(result);
+                record.FsaResult = result;
+                if (_store.Records.Contains(record))
+                {
+                    SaveLibrary();
+                    ShowFsaSummary(record);
+                }
+                using (var form = new Forms.FsaResultFormAllModes(result))
+                    form.ShowDialog(FindForm());
+            }
+            catch (OperationCanceledException)
+            {
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "FSA hatası", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                if (progress != null && !progress.IsDisposed)
+                    progress.Close();
+                if (owner != null && !owner.IsDisposed)
+                    owner.Enabled = true;
+            }
+        }
+
     }
 }

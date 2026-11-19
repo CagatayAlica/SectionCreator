@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/Cufsm.Core/Cufsm.Core.csproj" />
+  <Project Path="src/Cufsm.Cli/Cufsm.Cli.csproj" />
+  <Project Path="tests/Cufsm.Tests/Cufsm.Tests.csproj" />
+</Solution>

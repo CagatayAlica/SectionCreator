@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a focused extension to the supported analysis scope.
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Engineering or user need
+      description: Explain the problem and the intended analysis workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Identify relevant CUFSM or published equations when possible.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Suggested validation case
+      description: Describe a trustworthy reference result or benchmark.
+    validations:
+      required: true

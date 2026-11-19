@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/BizimGri/CufsmSharp/security/advisories/new
+    about: Report security issues privately.
+  - name: Validation documentation
+    url: https://github.com/BizimGri/CufsmSharp/blob/main/docs/VALIDATION.md
+    about: Review the tested scope and numerical tolerances before filing an issue.

@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use CufsmSharp in research, please cite the software and the upstream CUFSM project."
+title: "CufsmSharp"
+type: software
+authors:
+  - name: "CufsmSharp contributors"
+version: 1.1.0
+date-released: 2026-08-26
+url: "https://github.com/BizimGri/CufsmSharp"
+repository-code: "https://github.com/BizimGri/CufsmSharp"
+license: MIT
+keywords:
+  - finite strip method
+  - elastic buckling
+  - cold-formed steel
+  - CUFSM
+  - C sharp
+references:
+  - type: software
+    title: "CUFSM"
+    authors:
+      - family-names: "Schafer"
+        given-names: "Benjamin W."
+    url: "https://github.com/thinwalled/cufsm-git"
